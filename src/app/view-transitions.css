@@ -1,0 +1,40 @@
+/* Page transitions: the nav stays still, the page is wiped in by a ragged ink edge. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(.ink-wipe) {
+    animation: 280ms ease-in both ink-fade-out;
+  }
+  ::view-transition-new(.ink-wipe) {
+    mask-image: url("/ink-edge.svg");
+    mask-size: 200% 100%;
+    mask-repeat: no-repeat;
+    animation: 600ms cubic-bezier(0.65, 0, 0.35, 1) both ink-wipe-in;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+@keyframes ink-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes ink-wipe-in {
+  from {
+    mask-position: 100% 0;
+  }
+  to {
+    mask-position: 0% 0;
+  }
+}
