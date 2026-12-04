@@ -1,0 +1,31 @@
+---
+title: Orbit Tracker
+summary: A real-time satellite tracker that renders thousands of orbits in the browser at 60 fps.
+year: 2025
+type: software
+stack: [TypeScript, WebGL2, Web Workers, Next.js]
+links:
+  github: https://github.com/yourname/orbit-tracker
+  live: https://orbit.example.com
+cover: /work/orbit-tracker/cover.webp
+screenshots:
+  - { src: /work/orbit-tracker/shot-1.webp, alt: Globe view with satellite orbits drawn as thin cobalt lines }
+featured: true
+order: 1
+---
+
+## The problem
+
+Public satellite data is updated several times a day, but most trackers either show a handful of objects or freeze the browser trying to draw them all.
+
+## What I built
+
+A tracker that propagates more than 8,000 orbits in a Web Worker and streams positions to a WebGL2 renderer. The main thread only draws.
+
+- Orbit propagation runs off the main thread, so scrolling and panning stay smooth.
+- Positions are packed into a single `Float32Array` and uploaded once per frame.
+- A spatial index makes hovering over a satellite instant.
+
+## What I learned
+
+Moving work off the main thread mattered less than cutting the number of draw calls, which went from one per satellite to one per frame.
